@@ -7,7 +7,7 @@ tag.transmission.config:
   matchRule:
     # the exact matching rule is in list form. If an element in the list is the same as the tag key,
     # it indicates that the tag needs to be transmitted, example values are ["id", "name"]
-    exact: ["id", "name"]
+    exact: ["id", "name", "x-cse-canary"]
     # the prefix matching rule is in in list form. If an element in the list is the prefix of a tag key,
     # it indicates that the tag needs to be transmitted, example values are ["x-sermant-"]
     prefix: ["x-sermant-"]

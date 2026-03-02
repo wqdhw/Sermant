@@ -16,6 +16,8 @@
 
 package io.sermant.router.spring.service;
 
+import io.sermant.core.utils.tag.TrafficTag;
+import io.sermant.core.utils.tag.TrafficUtils;
 import io.sermant.router.common.request.RequestData;
 import io.sermant.router.spring.handler.HandlerChainEntry;
 
@@ -30,6 +32,10 @@ import java.util.List;
 public class LoadBalancerServiceImpl implements LoadBalancerService {
     @Override
     public List<Object> getTargetInstances(String targetName, List<Object> instances, RequestData requestData) {
+        TrafficTag trafficTag = TrafficUtils.getTrafficTag();
+        if (trafficTag != null && trafficTag.getTag() != null && trafficTag.getTag().get("x-cse-canary") != null) {
+            requestData.getTag().put("x-cse-canary", trafficTag.getTag().get("x-cse-canary"));
+        }
         return HandlerChainEntry.INSTANCE.process(targetName, instances, requestData);
     }
 }

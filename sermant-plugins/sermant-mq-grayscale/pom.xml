@@ -42,6 +42,7 @@
             </activation>
             <modules>
                 <module>mq-grayscale-rocketmq-plugin</module>
+                <module>mq-grayscale-kafka-plugin</module>
                 <module>mq-config-common</module>
                 <module>mq-config-service</module>
             </modules>
@@ -50,6 +51,7 @@
             <id>test</id>
             <modules>
                 <module>mq-grayscale-rocketmq-plugin</module>
+                <module>mq-grayscale-kafka-plugin</module>
                 <module>mq-config-common</module>
                 <module>mq-config-service</module>
             </modules>
@@ -58,6 +60,7 @@
             <id>release</id>
             <modules>
                 <module>mq-grayscale-rocketmq-plugin</module>
+                <module>mq-grayscale-kafka-plugin</module>
                 <module>mq-config-common</module>
                 <module>mq-config-service</module>
             </modules>
